@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Birthday Dear 🤍</title>
+
+
+<style>
+
+
+body{
+margin:0;
+background:black;
+color:white;
+font-family:Arial;
+text-align:center;
+overflow-x:hidden;
+}
+
+
+.section{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+
+
+h1{
+color:#ff4da6;
+font-size:38px;
+}
+
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:25px;
+background:#ff4da6;
+color:white;
+font-size:18px;
+}
+
+
+.hidden{display:none;}
+
+
+.stars{
+position:fixed;
+width:100%;
+height:100%;
+background:url("https://i.imgur.com/YKY28eT.png");
+animation:moveStars 60s linear infinite;
+}
+
+
+@keyframes moveStars{
+from{background-position:0 0;}
+to{background-position:1000px 1000px;}
+}
+
+
+.heart{
+position:fixed;
+top:-10px;
+color:#ff4da6;
+animation:fall 6s linear infinite;
+}
+
+
+@keyframes fall{
+to{transform:translateY(110vh);}
+}
+
+
+.polaroid{
+width:180px;
+background:white;
+color:black;
+padding:10px;
+margin:10px;
+border-radius:5px;
+}
+
+
+.polaroid img{
+width:100%;
+}
+
+
+</style>
+</head>
+
+
+<body>
+
+
+<div class="stars"></div>
+
+
+<div id="loading" class="section">
+<h2>Loading birthday surprise...</h2>
+</div>
+
+
+<div id="open" class="section hidden">
+<h1>Hey Luthfi</h1>
+<p>I made something for you 🎁</p>
+<button onclick="start()">Tap to open</button>
+</div>
+
+
+<div id="birthday" class="section hidden">
+<h1>Happy 19th Birthday</h1>
+<h2>Luthfi 🎂</h2>
+<p>10 March</p>
+<button onclick="memories()">Open Memories</button>
+</div>
+
+
+<div id="memories" class="section hidden">
+
+
+<h1>Our Memories ❤️</h1>
+
+
+<div class="polaroid">
+<img src="foto1.jpg">
+<p>Our first memories</p>
+</div>
+
+
+<div class="polaroid">
+<img src="foto2.jpg">
+<p>Moments with you</p>
+</div>
+
+
+<div class="polaroid">
+<img src="foto3.jpg">
+<p>I love this day</p>
+</div>
+
+
+<button onclick="letter()">Read My Letter</button>
+
+
+</div>
+
+
+<div id="letter" class="section hidden">
+
+
+<h1>Dear Luthfi</h1>
+
+
+<p style="max-width:500px">
+
+
+Happy birthday to the most amazing boyfriend.
+
+
+Today you turn 19 and I'm so grateful I get to know you.
+
+
+Thank you for always making me smile
+and for always being there for me.
+
+
+I hope this year brings happiness,
+success, and all your dreams come true.
+
+
+No matter what happens
+I will always support you.
+
+
+</p>
+
+
+<button onclick="reasons()">100 Reasons I Love You</button>
+
+
+</div>
+
+
+<div id="reasons" class="section hidden">
+
+
+<h1>Reasons I Love You 💗</h1>
+
+
+<div style="max-width:400px;text-align:left">
+
+
+<p>1. You make me smile</p>
+<p>2. You care about me</p>
+<p>3. You listen to me</p>
+<p>4. You make my days better</p>
+<p>5. You are special to me</p>
+<p>6. Your smile</p>
+<p>7. Your kindness</p>
+<p>8. The way you treat me</p>
+<p>9. Your voice</p>
+<p>10. Everything about you</p>
+
+
+</div>
+
+
+<button onclick="end()">Final Message</button>
+
+
+</div>
+
+
+<div id="end" class="section hidden">
+
+
+<h1>I Love You Sayanggg 💗</h1>
+
+
+<p>
+
+
+No matter where life takes us  
+I will always choose you.
+
+
+Happy Birthday My Love.
+
+
+</p>
+
+
+</div>
+
+
+<script>
+
+
+setTimeout(()=>{
+loading.classList.add("hidden")
+open.classList.remove("hidden")
+},3000)
+
+
+function start(){
+open.classList.add("hidden")
+birthday.classList.remove("hidden")
+}
+
+
+function memories(){
+birthday.classList.add("hidden")
+memories.classList.remove("hidden")
+}
+
+
+function letter(){
+memories.classList.add("hidden")
+letter.classList.remove("hidden")
+}
+
+
+function reasons(){
+letter.classList.add("hidden")
+reasons.classList.remove("hidden")
+}
+
+
+function end(){
+reasons.classList.add("hidden")
+end.classList.remove("hidden")
+}
+
+
+function heart(){
+let h=document.createElement("div")
+h.innerHTML="💝"
+h.className="heart"
+h.style.left=Math.random()*100+"vw"
+document.body.appendChild(h)
+
+
+setTimeout(()=>h.remove(),6000)
+}
+
+
+setInterval(heart,400)
+
+
+</script>
+
+
+</body>
+</html>
